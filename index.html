@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Portfolio</title>
+    <style>
+        /* ----------------------------------------------------
+           CSS VARIABLES & RESET 
+        ---------------------------------------------------- */
+        :root {
+            --bg-main: #0f172a;        /* Slate 900 */
+            --bg-card: #1e293b;        /* Slate 800 */
+            --border-color: #334155;   /* Slate 700 */
+            --text-main: #f8fafc;      /* Slate 50 */
+            --text-muted: #94a3b8;     /* Slate 400 */
+            --accent-color: #3b82f6;   /* Royal Blue */
+            --accent-hover: #2563eb;   /* Darker Blue */
+            --max-width: 1000px;
+            --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: var(--font-stack);
+            line-height: 1.6;
+            padding: 0 1.5rem;
+        }
+
+        /* ----------------------------------------------------
+           LAYOUT CONTAINER 
+        ---------------------------------------------------- */
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 4rem 0;
+        }
+
+        section {
+            padding: 3rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+            display: inline-block;
+            position: relative;
+        }
+
+        /* ----------------------------------------------------
+           HEADER / HERO SECTION 
+        ---------------------------------------------------- */
+        header {
+            padding: 4rem 0 2rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-title span {
+            color: var(--accent-color);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            max-width: 600px;
+        }
+
+        /* ----------------------------------------------------
+           PROJECTS SECTION (GRID) 
+        ---------------------------------------------------- */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-color);
+        }
+
+        .project-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.25rem;
+            flex-grow: 1;
+        }
+
+        /* ----------------------------------------------------
+           BUTTONS & UTILITIES 
+        ---------------------------------------------------- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--accent-color);
+            color: white;
+            text-decoration: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: background-color 0.2s ease;
+            width: fit-content;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--border-color);
+        }
+
+        /* ----------------------------------------------------
+           SKILLS SECTION (FLEXBOX TAGS) 
+        ---------------------------------------------------- */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .skill-tag {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-family: monospace;
+        }
+
+        /* ----------------------------------------------------
+           LINKS & FOOTER SECTION 
+        ---------------------------------------------------- */
+        .links-container {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* ----------------------------------------------------
+           RESPONSIVE DESIGN BREAKPOINTS 
+        ---------------------------------------------------- */
+        @media (max-width: 600px) {
+            .hero-title { font-size: 2rem; }
+            .hero-subtitle { font-size: 1.1rem; }
+            section { padding: 2rem 0; }
+            .project-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- HERO / HEADER -->
+        <header>
+            <h1 class="hero-title">Hi, I'm <span>Your Name</span></h1>
+            <p class="hero-subtitle">Software Engineer specializing in building clean backend services, exploring web tools, and creating scalable digital solutions.</p>
+            <a href="#projects" class="btn">View My Work</a>
+        </header>
+
+        <main>
+            <!-- PROJECTS SECTION -->
+            <section id="projects">
+                <h2>Featured Projects</h2>
+                <div class="project-grid">
+                    
+                    <!-- Built-in tool connection link -->
+                    <div class="project-card">
+                        <div>
+                            <div class="project-title">Keyboard Diagnostics Tool</div>
+                            <p class="project-desc">An interactive browser utility built to capture high-frequency hardware keystroke events, detecting mechanical chatter and ghosting artifacts.</p>
+                        </div>
+                        <a href="keyboard-test.html" class="btn btn-secondary">Launch Web Utility</a>
+                    </div>
+
+                    <!-- Sandbox/Playground project slot -->
+                    <div class="project-card">
+                        <div>
+                            <div class="project-title">Makan Memories</div>
+                            <p class="project-desc">A customized cataloging application tracking custom recipes, kitchen ingredient matrices, and interactive preparation timelines.</p>
+                        </div>
+                        <a href="#" class="btn btn-secondary">Coming Soon</a>
+                    </div>
+
+                    <!-- Alternate project placeholder -->
+                    <div class="project-card">
+                        <div>
+                            <div class="project-title">Experimental API Gateway</div>
+                            <p class="project-desc">A highly concurrent cloud routing service built from scratch to benchmark networking performance patterns under extreme request volumes.</p>
+                        </div>
+                        <a href="#" class="btn btn-secondary">View Repository</a>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SKILLS SECTION -->
+            <section id="skills">
+                <h2>Technical Skills</h2>
+                <div class="skills-container">
+                    <span class="skill-tag">Go (Golang)</span>
+                    <span class="skill-tag">JavaScript (ES6+)</span>
+                    <span class="skill-tag">PHP</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">Linux / PeppermintOS</span>
+                    <span class="skill-tag">Git & GitHub Actions</span>
+                    <span class="skill-tag">Docker Containers</span>
+                    <span class="skill-tag">SQL Databases</span>
+                </div>
+            </section>
+
+            <!-- LINKS SECTION -->
+            <section id="links">
+                <h2>Connect With Me</h2>
+                <p class="hero-subtitle" style="font-size: 1rem; margin-bottom: 1rem;">Feel free to reach out for freelance inquiries, consultancy, or collaboration on open-source tools.</p>
+                <div class="links-container">
+                    <a href="https://github.com" target="_blank" class="btn">GitHub Profile</a>
+                    <a href="https://linkedin.com" target="_blank" class="btn btn-secondary">LinkedIn Profile</a>
+                    <a href="mailto:your-email@example.com" class="btn btn-secondary">Email Me</a>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>&copy; 2026 Your Name. Handcrafted using clean semantic HTML &amp; CSS.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
